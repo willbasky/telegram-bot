@@ -1,0 +1,121 @@
+cabal-version:   3.0
+name:            tech-telegram
+version:         0.0.4.10
+synopsis:        See README for more info
+description:
+  See README for more info.
+  See [README.md](https://github.com/metaxis/tech-telegram#tech-telegram) for more details.
+
+homepage:        https://github.com/metaxis/tech-telegram
+bug-reports:     https://github.com/metaxis/tech-telegram/issues
+license:         BSD-3-Clause
+license-file:    LICENSE
+author:          Vladislav
+maintainer:      Vladislav <email@email.com>
+copyright:       2025 Vladislav
+build-type:      Simple
+extra-doc-files:
+  CHANGELOG.md
+  README.md
+
+tested-with:     GHC ==9.8.4
+
+source-repository head
+  type:     git
+  location: https://github.com/metaxis/tech-telegram.git
+
+common common-options
+  build-depends:      base ^>=4.19.2.0
+  default-language:   Haskell2010
+  default-extensions:
+    ConstraintKinds
+    DeriveGeneric
+    DerivingStrategies
+    GeneralizedNewtypeDeriving
+    InstanceSigs
+    KindSignatures
+    LambdaCase
+    OverloadedStrings
+    RecordWildCards
+    ScopedTypeVariables
+    StandaloneDeriving
+    TupleSections
+    TypeApplications
+    ViewPatterns
+
+  ghc-options:        -Wunused-imports -Wall
+
+library
+  import:          common-options
+  hs-source-dirs:  src
+  exposed-modules:
+    Api.Client
+    Api.Monitor.Types
+    App
+    Bot
+    Bot.Backup
+    Bot.Config
+    Bot.Hash
+    Bot.Log
+    Bot.Monitor.Filters
+    Bot.Monitor.Hub
+    Bot.Monitor.Render
+    Bot.Types
+    Util
+
+  build-depends:
+    , aeson
+    , aeson-pretty
+    , attoparsec
+    , base64
+    , blake2
+    , bytestring
+    , cborg
+    , containers
+    , dhall
+    , extra
+    , fast-logger
+    , format-numbers
+    , hedis
+    , http-client
+    , http-client-tls
+    , ki
+    , monad-control
+    , mtl
+    , pretty-simple
+    , serialise
+    , servant
+    , servant-client
+    , stm
+    , telegram-bot-api
+    , telegram-bot-simple
+    , text
+    , transformers-base
+    , unordered-containers
+    , vector
+    , warp
+    , warp-tls
+    , witch
+
+executable tech-telegram
+  import:         common-options
+  hs-source-dirs: app
+  main-is:        Main.hs
+  build-depends:  tech-telegram
+  ghc-options:
+    -with-rtsopts=-N1 -with-rtsopts=-qn8 -with-rtsopts=-A64m
+    -with-rtsopts=-AL256m -with-rtsopts=-I0 -with-rtsopts=-T
+
+test-suite tech-telegram-test
+  import:         common-options
+  type:           exitcode-stdio-1.0
+  hs-source-dirs: test
+  main-is:        Spec.hs
+  ghc-options:
+    -with-rtsopts=-N1 -with-rtsopts=-qn8 -with-rtsopts=-A64m
+    -with-rtsopts=-AL256m -with-rtsopts=-I0 -with-rtsopts=-T
+
+  build-depends:
+    , hspec
+    , tech-telegram
+    , vector
